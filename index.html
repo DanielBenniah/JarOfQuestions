@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jar of Questions · Daniel & Ivanna</title>
+<link rel="icon" href="jar.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 40 36" aria-hidden="true"><path fill="#df452c" d="M20 34C13 26-4 16 2 6Q10-5 20 9C26-3 39 0 38 11Q37 20 20 34"/></svg>Daniel &amp; Ivanna</div>
+<nav>
+<button id="saved"><svg viewBox="0 0 24 24"><path d="M6 4Q6 3 7 3H17Q18 3 18 4V21L12 17L6 21Z"/></svg>Saved</button>
+<button id="add"><svg viewBox="0 0 24 24"><path d="M12 5V19M5 12H19"/></svg>Add question</button>
+</nav>
+</header>
+<main>
+<h1>Jar of <em>Questions</em></h1>
+<p>Take turns picking a question. Both of you answer.</p>
+<button id="jar" aria-label="Pick a question from the jar"><img src="jar.png" alt="Glass jar full of colorful folded notes"></button>
+<button class="primary" id="pick"><svg viewBox="0 0 24 24"><path d="M10 4Q11 13 18 14Q11 15 10 23Q9 15 2 14Q9 13 10 4ZM19 1V8M15.5 4.5H22.5"/></svg><span>Pick a question</span></button>
+<small id="count" aria-live="polite"></small>
+</main>
+<dialog aria-labelledby="heading">
+<button id="close" aria-label="Close">×</button>
+<h2 id="heading"></h2>
+<section id="draw">
+<p id="prompt" aria-live="polite"></p>
+<div class="row"><button id="save"></button><button class="primary" id="next"></button></div>
+</section>
+<form id="form">
+<textarea required maxlength="300" aria-label="Your question" placeholder="What have you always wanted to ask?"></textarea>
+<p>Questions stay in this browser.</p>
+<button class="primary">Add to jar</button>
+</form>
+<section id="list"></section>
+</dialog>
+<div role="status" id="notice"></div>
+</body>
+</html>
