@@ -1,4 +1,4 @@
-const questions = [
+﻿const questions = [
   "If we swapped lives for a day, what would you do first?",
   "Which of our inside jokes would be hardest to explain?",
   "What’s a small thing I do that makes you feel understood?",
@@ -56,7 +56,8 @@ function update(persist = true) {
   }
 }
 function show(view, heading) {
-  for (const id of ['draw','form','list']) $('#'+id).hidden = id !== view;
+  $('#error').textContent = '';
+  for (const id of ['draw','form','list','invite']) $('#'+id).hidden = id !== view;
   $('#heading').textContent = heading;
   if (!dialog.open) dialog.showModal();
 }
@@ -74,8 +75,13 @@ $('#close').onclick = () => dialog.close();
 $('#save').onclick = () => {
   if (state.saved.includes(current)) state.saved = state.saved.filter(q => q !== current);
   else state.saved.push(current);
-  update();
+  saveFavorites();
 };
+function saveFavorites() {
+  if (!location.hash.startsWith('#jar=')) return update();
+  $('#save').textContent = state.saved.includes(current) ? 'Unsave' : 'Save';
+  try { localStorage.setItem(key, JSON.stringify(state)); } catch { $('#error').textContent = 'Could not save in this browser.'; }
+}
 $('#saved').onclick = function renderSaved() {
   const list = $('#list');
   list.replaceChildren();
@@ -87,7 +93,7 @@ $('#saved').onclick = function renderSaved() {
     remove.textContent = 'Remove';
     remove.onclick = () => {
       state.saved = state.saved.filter(value => value !== q);
-      update();
+      saveFavorites();
       renderSaved();
     };
     item.append(remove);

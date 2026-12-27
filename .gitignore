@@ -1,0 +1,10 @@
+.data/
+*.sqlite*
+.env
+.env.*
+dist/
+.vercel/
+*.local
+Private-jar-links.html
+*.url
+JAR_SECRET.txt
